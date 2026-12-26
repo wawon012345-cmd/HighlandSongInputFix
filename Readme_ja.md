@@ -40,8 +40,8 @@ A Highland Song（inkle）向けの、小さな BepInEx プラグインです。
 ## 入れ方
 1. [BepInEx 5](https://github.com/BepInEx/BepInEx/releases)（x64、5.4.23 で確認）を、ゲームのフォルダに入れます。
 2. ゲームを一度起動して終了し、`BepInEx/plugins` フォルダができたことを確かめます。
-3. [Releases](../../releases) の zip を展開し、`HighlandSongInputFix.dll` を `BepInEx/plugins/` に入れます。
-4. 外すときは、その dll を消します。
+3. [Releases](../../releases) の zip を、ゲームのフォルダに展開します（zip の中の `BepInEx/plugins/HighlandSongInputFix.dll` が、ゲームの `BepInEx/plugins/` に入ります）。
+4. 外すときは、`BepInEx/plugins/HighlandSongInputFix.dll` を消します。
 
 ## ソースからの組み立て
 - .NET SDK と、BepInEx を入れたゲームが必要です。ゲームの dll はこのリポジトリには入っておらず、組み立てのときにゲームのフォルダから参照します（[Directory.Build.props](Directory.Build.props)）。

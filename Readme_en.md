@@ -40,8 +40,8 @@ If something goes wrong, please remove the mod first and check whether it also h
 ## Installation
 1. Install [BepInEx 5](https://github.com/BepInEx/BepInEx/releases) (x64; tested with 5.4.23) into the game folder.
 2. Start the game once and quit, so that the `BepInEx/plugins` folder is created.
-3. Unzip the file from [Releases](../../releases) and put `HighlandSongInputFix.dll` into `BepInEx/plugins/`.
-4. To uninstall, delete the dll.
+3. Extract the zip from [Releases](../../releases) into the game folder (`BepInEx/plugins/HighlandSongInputFix.dll` in the zip goes into the game's `BepInEx/plugins/`).
+4. To uninstall, delete `BepInEx/plugins/HighlandSongInputFix.dll`.
 
 ## Building from source
 - You need the .NET SDK and the game with BepInEx installed. No game files are included in this repository; they are referenced from the game folder at build time ([Directory.Build.props](Directory.Build.props)).
