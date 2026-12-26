@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>HighlandSongInputFix</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- InControl（入力の部品）はこの dll にある / InControl lives in this dll -->
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(Managed)\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

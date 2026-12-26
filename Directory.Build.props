@@ -1,0 +1,28 @@
+<Project>
+  <!--
+    ゲームのフォルダ / Game folder.
+    違う場所に入れている場合は: dotnet build -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\A Highland Song"
+    If the game is installed elsewhere:  dotnet build -c Release -p:GameDir="D:\SteamLibrary\steamapps\common\A Highland Song"
+    ゲームの dll はこのリポジトリに含めない（ビルド時にゲームのフォルダから参照するだけ）。
+    No game files are included in this repository; they are only referenced from the game folder at build time.
+  -->
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\A Highland Song</GameDir>
+    <Managed>$(GameDir)\A Highland Song_Data\Managed</Managed>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- 2026-12-25: .pdb を作らない（作ると dll に手元のフォルダの場所が書き込まれる。日本語化 MOD の csproj と同じ） -->
+    <!-- Do not create a .pdb (otherwise the local build folder path is embedded in the dll) -->
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(GameDir)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameDir)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(Managed)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(Managed)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Managed)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
